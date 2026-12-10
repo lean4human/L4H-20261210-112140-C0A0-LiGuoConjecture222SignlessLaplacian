@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantification permits n equal to zero or one syntactically, but those graphs cannot have positive maximum degree. Disconnected graphs and isolated vertices in an eligible graph remain in scope.",
+      "clause": "finite-simple-graph-domain",
+      "conclusion": "The entire inequality is required for every eligible graph and is invariant under simultaneous vertex relabelling of the adjacency and degree matrices.",
+      "definitions": "Mathlib SimpleGraph is undirected and loopless, with adjacency a relation instead of multiple edges. Fin n supplies a finite vertex set of exactly n elements.",
+      "dependencies": "The graph and its degree and adjacency matrices use Mathlib SimpleGraph, finite indexing by Fin n and real matrix entries. There is no additional hypothesis in an upstream theorem used to define the target.",
+      "hypotheses": "Neither the manuscript nor the printed Conjecture 2.22 assumes connectivity, regularity, bipartiteness, or an exception for cycles. The positive maximum-degree premise is treated separately.",
+      "nonvacuity": "The graph with two vertices joined by one edge meets the premise, and the certified triangle on three vertices also meets it. The universally quantified class is nonempty.",
+      "quantifiers": "The source says let G be a graph on n vertices. Lean universally quantifies n and every simple graph on Fin n. Relabelling any n-element vertex set gives such a graph.",
+      "scope_and_credit": "Li and Guo give the graph conventions in §1 and the statement in Conjecture 2.22 on printed page 4564. This universal domain is exactly the signless conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph, including the empty graph, has maximum degree zero and falls outside the ordinary reciprocal domain. Degree one is included and makes the coefficient zero.",
+      "clause": "positive-maximum-degree",
+      "conclusion": "Under that premise the denominator is a positive real number after coercion, and the required comparison is the same degree bound as printed.",
+      "definitions": "The maximum degree is the first value d_1 of the nonincreasing degree sequence, denoted Delta(G) in the manuscript. In a finite simple graph it is positive exactly when there is an edge.",
+      "dependencies": "Mathlib defines G.maxDegree and the standard natural-to-real coercion. Positivity is asserted on the natural maximum before the reciprocal is formed in the reals.",
+      "hypotheses": "The positive premise makes the printed reciprocal 1/d_1 well-defined. It makes explicit the natural domain of the source expression, which contains a denominator d_1 without an explicit separate premise.",
+      "nonvacuity": "The one-edge graph has maximum degree one and the triangle has maximum degree two, so the positive-denominator restriction permits actual graphs.",
+      "quantifiers": "For each universally quantified n and G the inequality is asserted under the implication 0 < G.maxDegree. The premise applies separately to each graph.",
+      "scope_and_credit": "The source formula on p. 4564 requires d_1 in the denominator. The archive and manuscript explicitly state this domain and leave all positive-degree graphs included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues, zero eigenvalues and isolated vertices are represented by root multiplicity. No distinctness, invertibility or positive-definiteness condition is required.",
+      "clause": "signless-spectrum-with-multiplicity",
+      "conclusion": "The multiset of real roots is precisely the ordered list of signless eigenvalues with ordering forgotten. Consequently summation of a scalar function gives the same value for the two representations.",
+      "definitions": "The real matrix G.degMatrix ℝ + G.adjMatrix ℝ is exactly Q(G)=D(G)+A(G). Its characteristic polynomial roots form a multiset, so repeated roots persist with algebraic multiplicity.",
+      "dependencies": "Mathlib characteristic polynomials and polynomial roots preserve root multiplicity. Symmetry supplies the Hermitian roots_charpoly_eq_eigenvalues identity used in the proposed citation bridge.",
+      "hypotheses": "An undirected simple graph has symmetric adjacency matrix and diagonal degree matrix. Their sum is real symmetric, so every spectral eigenvalue is real and the characteristic polynomial splits over the reals.",
+      "nonvacuity": "The archive triangle certificate gives signless eigenvalues 4, 1, 1 with both copies of 1 retained. Thus the intended representation handles an eligible graph with a repeated eigenvalue.",
+      "quantifiers": "For every eligible graph the spectral data consist of n eigenvalue occurrences, including repetitions. The source orders them, but the expression sums occurrences symmetrically.",
+      "scope_and_credit": "The definitions of adjacency, degree and signless matrices and the ordered q_i are on p. 4551 of Li–Guo. The target implements their signless spectrum, with multiplicity made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For q equal to two the mapped contribution is zero, as in the filtered source sum. Values below two, including zero eigenvalues, contribute zero. The empty sum is zero.",
+      "clause": "truncated-square-summand",
+      "conclusion": "Adding all the mapped values equals the source sum filtered by q_i ≥ 2. Algebraic multiplicity is retained and the weak threshold at two has the same value.",
+      "definitions": "The function (max (q - 2) 0) ^ 2 is the square of the nonnegative part of q minus two. For q at least two it is (q-2)^2 and for q below two it is zero.",
+      "dependencies": "Mathlib multiset map and sum apply a real function to each root occurrence. Real max and exponentiation supply the intended piecewise value without any numerical approximation.",
+      "hypotheses": "Real-valued q and the usual real order suffice. The expression takes the maximum before applying the square, exactly implementing the source threshold without an extra graph restriction.",
+      "nonvacuity": "In the existing triangle certificate q=4 contributes four and q=1 contributes zero twice, which exhibits a nonzero tail on an eligible graph.",
+      "quantifiers": "The mapped function acts on each occurrence q in the full real spectral multiset, then the multiset sum combines all such values. The source sums over the indices with q_i at least two.",
+      "scope_and_credit": "The filtered signless sum is the left-hand side of Li–Guo Conjecture 2.22. The positive-part expression is a faithful equivalent representation for this specific sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree zero or one contribute zero to the inner product. When maximum degree is one the outer factor is zero, without any undefined arithmetic.",
+      "clause": "ordered-degree-sequence-bound",
+      "conclusion": "Reordering the n degrees leaves the sum of d_i(d_i-1) unchanged. The Lean coefficient and vertex-indexed real sum therefore give precisely the source right-hand side.",
+      "definitions": "G.maxDegree is the largest degree d_1. The product uses the real coercion of each vertex degree in both factors, and the outer reciprocal is over the reals.",
+      "dependencies": "Mathlib degree and maximum degree refer to the same graph G. Finite sums over Fin n and explicit real casts avoid natural-number truncated subtraction or integer division.",
+      "hypotheses": "Positive maximum degree is the only domain restriction needed for the factor (1-1/d_1). Natural vertex degrees may be zero, and sorting is unnecessary for this symmetric sum.",
+      "nonvacuity": "The fixed triangle has maximum degree two and all three vertex degrees equal to two. The archived formal result evaluates this exact right-hand side to three.",
+      "quantifiers": "For every eligible graph the right-hand side sums over all n vertex degrees once each. The source indexes its descending degree sequence from one through n.",
+      "scope_and_credit": "The full degree-sequence expression is on p. 4564. Its role and normalization are unchanged, with no substitution of an average or a bound using a distinct degree sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted, including graphs for which both sides are zero. The positive denominator condition excludes edgeless graphs, and the truncation includes the zero contribution at q=2.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The comparison is ≤ from signless spectral tail to the degree-sequence expression, with equality permitted. The challenge fixes the positive assertion, so a counterexample proves its negation.",
+      "definitions": "liGuoSignlessTail denotes the left truncated square sum and the displayed product and degree sum give the right-hand side. Both sides have real type.",
+      "dependencies": "The target imports Mathlib and defines its own spectral expression. For a solution the separately pinned TrureTuring result negates the same assertion after the Hermitian spectrum identity is applied.",
+      "hypotheses": "The quantified graphs need only be finite, simple and undirected with positive maximum degree. The paper gives no cycle exclusions for Conjecture 2.22, in contrast to the ordinary conjecture 1.1.",
+      "nonvacuity": "The archived result certifies a triangle with left side four and right side three under the premise, establishing a substantive potential failure of the universal inequality.",
+      "quantifiers": "The statement asks whether every eligible graph satisfies the weak inequality. The Lean proposition is universally quantified and the positive maximum-degree condition precedes the inequality.",
+      "scope_and_credit": "Conjecture 2.22 is explicitly proposed in the final paragraph of Li–Guo on p. 4564, with no complete answer in that version. The pinned TrureTuring theorem is subsequent refutation credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13df2f789e2bd2031b3fe87432933aeb6fce11a24bff791b3d7205e9bfd273e2",
+  "repository": "lean4human/L4H-20261210-112140-C0A0-LiGuoConjecture222SignlessLaplacian",
+  "reviewer_operation": "site-review-BWocN_93cbyLem7mxsakh-hBO1aHAlVpGtlm2CSWgxI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full paper, pp. 4551–4564 (PDF pp. 1–14), was independently compared with the frozen manuscript and target. Section 1 defines D, A, Q, sorted degrees and eigenvalues. The last-page Conjecture 2.22 contains a universal graph assertion, the q_i ≥ 2 truncation, weak upper bound, reciprocal of the maximum degree and full degree sum. The manuscript explicitly states the denominator domain and multiplicity. Relabelling and sorting preserve the two sums, and real symmetric matrix roots realize the full spectrum. All parts are accounted for by the six anchored clauses. The ordinary-Laplacian conjectures and the earlier Brouwer restatement are separate paper coordinates. The final Remark 4 states the bipartite relation and adds no further condition to Conjecture 2.22.",
+  "source_digest": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0",
+  "target_id": "proposition"
+}
