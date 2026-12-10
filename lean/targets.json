@@ -24,6 +24,30 @@
           "value": "该不等式试图用度序列控制无符号拉普拉斯谱超过 2 的正偏差平方和，是猜想 1.1 的无符号版本，在二部图上二者的谱解释一致。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty or edgeless graphs do not have a positive maximum degree and are outside the reciprocal domain, while isolated vertices in graphs having an edge remain included. At q=2 the contribution is zero, and degree zero or one contributes zero to the degree sum.",
+        "correspondence": {
+          "conclusion": "The source and frozen Lean have the same weak inequality, comparing the sum of (q_i-2)^2 over q_i ≥ 2 to (1-1/d_1) times the sum of d_i(d_i-1).",
+          "correspondence": "Relabel vertices by Fin n. A real symmetric signless matrix has its full spectrum as the multiset of real characteristic roots. Positive-part squares agree termwise with the filtered sum and the vertex degree sum is independent of sorting.",
+          "definitions": "The graph is finite simple undirected, d_1 is the largest degree, D is the diagonal degree matrix, A is the adjacency matrix, Q is D+A, and q_i are its real eigenvalues with algebraic multiplicity.",
+          "hypotheses": "Every finite simple undirected graph with at least one edge is included. Positivity of the maximum degree is the ordinary reciprocal domain, and no connectivity, regularity or cycle-order condition is imposed.",
+          "reviewer": "site-review-BWocN_93cbyLem7mxsakh-hBO1aHAlVpGtlm2CSWgxI",
+          "scope": "The target covers Conjecture 2.22 as printed. Conjectures 1.1 and 1.2 and the stated k=2 specialization concern the ordinary Laplacian. Their separate assertions and the Brouwer conjecture are recorded in the paper-level inventory.",
+          "source_statement": "Filomat 39(13) (2025), printed p. 4564 (PDF p. 14), Conjecture 2.22, asserts the signless truncated spectral-square sum is at most (1-1/d_1) times the sum of d_i(d_i-1). The signless matrix and eigenvalue notation are on p. 4551."
+        },
+        "dependencies": "The frozen target imports only Mathlib for finite simple graphs, real degree and adjacency matrices, characteristic polynomial roots, multisets and finite sums. The review uses the Hermitian characteristic-root identity to compare this spectrum with the separately pinned prior solution.",
+        "domains": "Natural vertex count, finite simple graph on Fin n, natural degrees cast to real numbers for the expression, real matrix eigenvalues with multiplicity, and positive maximum degree.",
+        "evidence": {
+          "audit_sha256": "7b25c889ee86929ebd284b97688160ea0d73b874a21b1109a7ed5f4906862adb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13df2f789e2bd2031b3fe87432933aeb6fce11a24bff791b3d7205e9bfd273e2"
+        },
+        "nonvacuity": "The two-vertex graph with one edge satisfies the premise. The triangle is an eligible graph, with its certified signless spectrum and degree bound giving a strict violation of the disputed inequality.",
+        "preparer": "site-publication-81a3180035550aa845e2a66b0aaa8733a986f887",
+        "reviewer": "site-review-BWocN_93cbyLem7mxsakh-hBO1aHAlVpGtlm2CSWgxI",
+        "source_sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0",
+        "target_digest": "a21ae6064d7c5b2f208baec106da6ef8895298ac7d275156052bcd9ed8e40fe6"
+      },
       "source": {
         "authors": [
           "Wen-Jun Li",
@@ -35,7 +59,7 @@
         "revision": "81a3180035550aa845e2a66b0aaa8733a986f887",
         "sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a21ae6064d7c5b2f208baec106da6ef8895298ac7d275156052bcd9ed8e40fe6"
     }
   }

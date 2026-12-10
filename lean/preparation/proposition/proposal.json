@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph on $n$ vertices",
+      "id": "finite-simple-graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is finite, simple, undirected and has at least one edge, so $d_1=\\Delta(G)>0$ and the denominator is defined.",
+      "id": "positive-maximum-degree",
+      "lean_fragment": "0 < G.maxDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(G)$ be its adjacency matrix and $D(G)$ its diagonal degree matrix. Write $q_1\\ge q_2\\ge\\cdots\\ge q_n$ for the eigenvalues of the signless Laplacian $Q(G)=D(G)+A(G)$, counted with algebraic multiplicity.",
+      "id": "signless-spectrum-with-multiplicity",
+      "lean_fragment": "((G.degMatrix ℝ + G.adjMatrix ℝ).charpoly.roots)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The summation uses $\\max(q-2,0)^2$, including a zero contribution at $q=2$.",
+      "id": "truncated-square-summand",
+      "lean_fragment": "(fun q => (max (q - 2) 0) ^ 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with degree sequence $d_1\\ge d_2\\ge\\cdots\\ge d_n$",
+      "id": "ordered-degree-sequence-bound",
+      "lean_fragment": "(1 - 1 / (G.maxDegree : ℝ)) *\n        ∑ i : Fin n, (G.degree i : ℝ) * ((G.degree i : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true for every such graph that\n$$\\sum_{q_i\\ge 2}(q_i-2)^2\\le\\left(1-\\frac{1}{d_1}\\right)\\sum_{i=1}^n d_i(d_i-1)?$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "liGuoSignlessTail G ≤ (1 - 1 / (G.maxDegree : ℝ)) *\n        ∑ i : Fin n, (G.degree i : ℝ) * ((G.degree i : ℝ) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81a3180035550aa845e2a66b0aaa8733a986f887",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the universal inequality with its actual graph domain, reciprocal domain, multiplicity-preserving spectrum and threshold. A separately pinned TrureTuring declaration refutes that full inequality by the triangle, with spectrum 4, 1, 1 and respective sides 4 and 3.",
+      "credit": "Wen-Jun Li and Ji-Ming Guo proposed Conjecture 2.22 in Filomat 39(13), 4551–4564 (2025), on p. 4564. The subsequent formal refutation is attributed to TrureTuring, declaration D5.S3.Combinatorics.Graph.SignlessLaplacian.LiGuoDegreeSequenceRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conjecture seeks a degree-sequence bound for the sum of squared positive deviations of signless Laplacian eigenvalues above two. It is the signless analogue of the ordinary Laplacian inequality proposed earlier in the same paper.",
+      "statement": "Let $G$ be a finite simple undirected graph on $n$ vertices with degree sequence $d_1\\ge d_2\\ge\\cdots\\ge d_n$ and $d_1>0$. Let $A(G)$ be its adjacency matrix and $D(G)$ its diagonal degree matrix. Write $q_1\\ge q_2\\ge\\cdots\\ge q_n$ for the eigenvalues of the signless Laplacian $Q(G)=D(G)+A(G)$, counted with algebraic multiplicity. Is it true for every such graph that\n$$\\sum_{q_i\\ge 2}(q_i-2)^2\\le\\left(1-\\frac{1}{d_1}\\right)\\sum_{i=1}^n d_i(d_i-1)?$$",
+      "title": "Li–Guo Conjecture 2.22 on signless Laplacian eigenvalues and degree sequences"
+    },
+    "zh": {
+      "contribution": "冻结目标保留全称量词、图的定义域、正分母条件、谱的重数以及截断阈值。固定版本的 TrureTuring 声明用三角形否证整个猜想，其谱为 4、1、1，不等式两侧分别为 4 与 3。",
+      "credit": "原猜想由 Wen-Jun Li 和 Ji-Ming Guo 在 Filomat 39(13) (2025) 第 4564 页提出。后续形式化否证归功于 TrureTuring，固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 D5.S3.Combinatorics.Graph.SignlessLaplacian.LiGuoDegreeSequenceRefutation.result。",
+      "motivation": "猜想试图利用图的度序列控制无符号拉普拉斯特征值超过二的正偏差平方和。这是同一论文前文普通拉普拉斯不等式的无符号版本。",
+      "statement": "设 $G$ 为具有 $n$ 个顶点的有限简单无向图，度序列为 $d_1\\ge d_2\\ge\\cdots\\ge d_n$，且 $d_1>0$。记 $A(G)$ 为邻接矩阵，$D(G)$ 为度对角矩阵，$q_1\\ge q_2\\ge\\cdots\\ge q_n$ 为无符号拉普拉斯矩阵 $Q(G)=D(G)+A(G)$ 的特征值（按代数重数计）。是否对所有这样的图均有\n$$\\sum_{q_i\\ge 2}(q_i-2)^2\\le\\left(1-\\frac{1}{d_1}\\right)\\sum_{i=1}^n d_i(d_i-1)?$$",
+      "title": "Li–Guo 猜想 2.22（无符号拉普拉斯特征值与度序列）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112140-C0A0-LiGuoConjecture222SignlessLaplacian",
+  "review_scope": {
+    "boundary_cases": "Empty or edgeless graphs do not have a positive maximum degree and are outside the reciprocal domain, while isolated vertices in graphs having an edge remain included. At q=2 the contribution is zero, and degree zero or one contributes zero to the degree sum.",
+    "correspondence": {
+      "conclusion": "The source and frozen Lean have the same weak inequality, comparing the sum of (q_i-2)^2 over q_i ≥ 2 to (1-1/d_1) times the sum of d_i(d_i-1).",
+      "correspondence": "Relabel vertices by Fin n. A real symmetric signless matrix has its full spectrum as the multiset of real characteristic roots. Positive-part squares agree termwise with the filtered sum and the vertex degree sum is independent of sorting.",
+      "definitions": "The graph is finite simple undirected, d_1 is the largest degree, D is the diagonal degree matrix, A is the adjacency matrix, Q is D+A, and q_i are its real eigenvalues with algebraic multiplicity.",
+      "hypotheses": "Every finite simple undirected graph with at least one edge is included. Positivity of the maximum degree is the ordinary reciprocal domain, and no connectivity, regularity or cycle-order condition is imposed.",
+      "reviewer": "site-review-BWocN_93cbyLem7mxsakh-hBO1aHAlVpGtlm2CSWgxI",
+      "scope": "The target covers Conjecture 2.22 as printed. Conjectures 1.1 and 1.2 and the stated k=2 specialization concern the ordinary Laplacian. Their separate assertions and the Brouwer conjecture are recorded in the paper-level inventory.",
+      "source_statement": "Filomat 39(13) (2025), printed p. 4564 (PDF p. 14), Conjecture 2.22, asserts the signless truncated spectral-square sum is at most (1-1/d_1) times the sum of d_i(d_i-1). The signless matrix and eigenvalue notation are on p. 4551."
+    },
+    "dependencies": "The frozen target imports only Mathlib for finite simple graphs, real degree and adjacency matrices, characteristic polynomial roots, multisets and finite sums. The review uses the Hermitian characteristic-root identity to compare this spectrum with the separately pinned prior solution.",
+    "domains": "Natural vertex count, finite simple graph on Fin n, natural degrees cast to real numbers for the expression, real matrix eigenvalues with multiplicity, and positive maximum degree.",
+    "nonvacuity": "The two-vertex graph with one edge satisfies the premise. The triangle is an eligible graph, with its certified signless spectrum and degree bound giving a strict violation of the disputed inequality.",
+    "preparer": "site-publication-81a3180035550aa845e2a66b0aaa8733a986f887",
+    "reviewer": "site-review-BWocN_93cbyLem7mxsakh-hBO1aHAlVpGtlm2CSWgxI",
+    "source_sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0",
+    "target_digest": "a21ae6064d7c5b2f208baec106da6ef8895298ac7d275156052bcd9ed8e40fe6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wen-Jun Li",
+      "Ji-Ming Guo"
+    ],
+    "locator": "§2, Conjecture 2.22, printed p. 4564 (PDF p. 14). The definition Q = D + A and ordered eigenvalues are in §1, printed p. 4551 (PDF p. 1).",
+    "path": "README.md",
+    "prior_credit": "Wen-Jun Li and Ji-Ming Guo proposed Conjecture 2.22 in their 2025 Filomat article. The article gives no complete answer. The fixed TrureTuring declaration refutes the full conjecture by the triangle, whose signless spectrum is 4, 1, 1 and whose two sides are 4 and 3.",
+    "revision": "81a3180035550aa845e2a66b0aaa8733a986f887",
+    "sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0"
+  },
+  "source_digest": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0",
+  "sources": {
+    "README.md": {
+      "sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def liGuoSignlessTail {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ := by\n  classical\n  exact (((G.degMatrix ℝ + G.adjMatrix ℝ).charpoly.roots).map\n    (fun q => (max (q - 2) 0) ^ 2)).sum\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    0 < G.maxDegree →\n      liGuoSignlessTail G ≤ (1 - 1 / (G.maxDegree : ℝ)) *\n        ∑ i : Fin n, (G.degree i : ℝ) * ((G.degree i : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "a21ae6064d7c5b2f208baec106da6ef8895298ac7d275156052bcd9ed8e40fe6"
+  },
+  "target_id": "proposition"
+}
