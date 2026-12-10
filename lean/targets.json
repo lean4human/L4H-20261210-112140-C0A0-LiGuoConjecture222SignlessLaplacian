@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112140-C0A0-LiGuoConjecture222SignlessLaplacian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph on $n$ vertices with degree sequence $d_1\\ge d_2\\ge\\cdots\\ge d_n$ and $d_1>0$. Let $A(G)$ be its adjacency matrix and $D(G)$ its diagonal degree matrix. Write $q_1\\ge q_2\\ge\\cdots\\ge q_n$ for the eigenvalues of the signless Laplacian $Q(G)=D(G)+A(G)$, counted with algebraic multiplicity. Is it true for every such graph that\n$$\\sum_{q_i\\ge 2}(q_i-2)^2\\le\\left(1-\\frac{1}{d_1}\\right)\\sum_{i=1}^n d_i(d_i-1)?$$",
+          "title": "Li–Guo Conjecture 2.22 on signless Laplacian eigenvalues and degree sequences",
+          "value": "The inequality would control the squared positive deviations of the signless Laplacian spectrum above 2 by the degree sequence. It is the signless analogue of Conjecture 1.1 and has the same spectral interpretation on bipartite graphs."
+        },
+        "zh": {
+          "statement": "设 $G$ 为具有 $n$ 个顶点的有限简单无向图，度序列为 $d_1\\ge d_2\\ge\\cdots\\ge d_n$，且 $d_1>0$。记 $A(G)$ 为邻接矩阵，$D(G)$ 为度对角矩阵，$q_1\\ge q_2\\ge\\cdots\\ge q_n$ 为无符号拉普拉斯矩阵 $Q(G)=D(G)+A(G)$ 的特征值（按代数重数计）。是否对所有这样的图均有\n$$\\sum_{q_i\\ge 2}(q_i-2)^2\\le\\left(1-\\frac{1}{d_1}\\right)\\sum_{i=1}^n d_i(d_i-1)?$$",
+          "title": "Li–Guo 猜想 2.22（无符号拉普拉斯特征值与度序列）",
+          "value": "该不等式试图用度序列控制无符号拉普拉斯谱超过 2 的正偏差平方和，是猜想 1.1 的无符号版本，在二部图上二者的谱解释一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wen-Jun Li",
+          "Ji-Ming Guo"
+        ],
+        "locator": "§2, Conjecture 2.22, printed p. 4564 (PDF p. 14). The definition Q = D + A and ordered eigenvalues are in §1, printed p. 4551 (PDF p. 1).",
+        "path": "README.md",
+        "prior_credit": "Wen-Jun Li and Ji-Ming Guo proposed Conjecture 2.22 in their 2025 Filomat article. The article gives no complete answer. The fixed TrureTuring declaration refutes the full conjecture by the triangle, whose signless spectrum is 4, 1, 1 and whose two sides are 4 and 3.",
+        "revision": "81a3180035550aa845e2a66b0aaa8733a986f887",
+        "sha256": "9a42ff972622737d530fecd12dab01532599eac684b888b74f9c6a9323160cc0"
+      },
+      "state": "preparing",
+      "target_digest": "a21ae6064d7c5b2f208baec106da6ef8895298ac7d275156052bcd9ed8e40fe6"
+    }
+  }
 }
