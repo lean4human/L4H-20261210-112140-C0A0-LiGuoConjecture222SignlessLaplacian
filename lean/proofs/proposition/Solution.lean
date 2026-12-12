@@ -11,10 +11,16 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
   apply D5.S3.Combinatorics.Graph.SignlessLaplacian.LiGuoDegreeSequenceRefutation.result
   intro n G hd
-  have hle := h n G hd
-  have hs : (sourceMatrix G .signless).charpoly.roots = graphSpectrum G .signless :=
-    (source_matrix_isHermitian G .signless).roots_charpoly_eq_eigenvalues
-  have hs' : (G.degMatrix ℝ + G.adjMatrix ℝ).charpoly.roots = graphSpectrum G .signless := by
-    simpa only [sourceMatrix] using hs
-  simpa only [liGuoSignlessTail, hs', D5.S3.Combinatorics.Graph.SignlessLaplacian.LiGuoDegreeSequenceRefutation.TQ,
-    D5.S3.Combinatorics.Graph.SignlessLaplacian.LiGuoDegreeSequenceRefutation.R] using hle
+  have hmatrix : sourceMatrix G .signless = G.degMatrix ℝ + G.adjMatrix ℝ := by
+    first
+    | simp only [sourceMatrix, SimpleGraph.degMatrix, add_comm] <;> rfl
+    | ext i j
+      simp [sourceMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix,
+        Matrix.add_apply, Matrix.diagonal, add_comm]
+  have hroots : (G.degMatrix ℝ + G.adjMatrix ℝ).charpoly.roots =
+      graphSpectrum G .signless := by
+    rw [← hmatrix]
+    exact (source_matrix_isHermitian G .signless).roots_charpoly_eq_eigenvalues
+  change TQ G ≤ R G
+  rw [TQ, ← hroots]
+  exact h n G hd
